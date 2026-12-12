@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061426">
+<title>Terms of Service — Starlight</title>
+<meta name="description" content="Terms of Service for the Starlight Discord bot.">
+
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#061426;
+  --surface:#0b2038;
+  --green:#55dfff;
+  --gold:#a8f0ff;
+  --text:#f1faff;
+  --muted:#a9c4d8;
+  --border:rgba(85,223,255,.17);
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  font-family:Inter,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  line-height:1.8;
+  overflow-x:hidden;
+}
+a {color:inherit;text-decoration:none}
+
+#star-canvas {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:5;
+  opacity:.4;
+}
+
+.glow {
+  position:fixed;
+  width:440px;
+  height:440px;
+  border-radius:50%;
+  filter:blur(120px);
+  pointer-events:none;
+  z-index:-1;
+  background:rgba(47,196,238,.15);
+  top:-180px;
+  left:-150px;
+}
+.glow.gold {
+  left:auto;
+  right:-180px;
+  top:420px;
+  background:rgba(139,202,255,.09);
+}
+
+.container {width:min(920px,90%);margin:auto}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(6,20,38,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav {
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-size:21px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.brand img {
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  object-fit:cover;
+}
+
+.back {
+  color:var(--green);
+  font-size:13px;
+  font-weight:700;
+}
+
+main {padding:76px 0 90px;position:relative}
+
+.kicker {
+  color:var(--green);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+h1 {
+  font-size:clamp(36px,6vw,58px);
+  line-height:1.12;
+  letter-spacing:-2px;
+  margin:14px 0 18px;
+}
+
+.gradient {
+  background:linear-gradient(90deg,var(--green),#b9f5ff,var(--gold));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.intro {
+  color:var(--muted);
+  font-size:14px;
+  max-width:700px;
+  margin-bottom:34px;
+}
+
+.updated {
+  display:inline-block;
+  color:var(--gold);
+  font-size:11px;
+  border:1px solid var(--border);
+  background:rgba(139,202,255,.09);
+  padding:6px 12px;
+  border-radius:30px;
+  margin-bottom:28px;
+}
+
+.policy {
+  background:linear-gradient(145deg,rgba(13,33,22,.97),rgba(9,26,15,.97));
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:clamp(22px,4vw,38px);
+  box-shadow:0 18px 55px rgba(0,0,0,.16);
+}
+
+.policy h2 {
+  font-size:19px;
+  margin:30px 0 10px;
+  color:var(--green);
+}
+.policy h2:first-child {margin-top:0}
+.policy p,.policy li {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+.policy ul {padding-left:22px;margin:9px 0 15px}
+.policy li {padding:3px 0}
+.policy strong {color:var(--text)}
+
+.note {
+  border-left:2px solid var(--gold);
+  padding:12px 16px;
+  margin:22px 0;
+  background:rgba(85,223,255,.05);
+  border-radius:0 10px 10px 0;
+}
+.note p {margin:0}
+
+footer {
+  border-top:1px solid var(--border);
+  padding:26px 0;
+  color:#7899b2;
+  font-size:11px;
+}
+
+.foot {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.footnav {display:flex;gap:18px}
+.footnav a:hover {color:var(--green)}
+
+@media(max-width:560px) {
+  .nav {height:68px}
+  .brand {font-size:18px}
+  .brand img {width:35px;height:35px}
+  main {padding:55px 0 65px}
+  .foot {justify-content:center;text-align:center}
+  .footnav {width:100%;justify-content:center}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #star-canvas {display:none}
+}
+</style>
+</head>
+
+<body>
+<canvas id="star-canvas" aria-hidden="true"></canvas>
+<div class="glow"></div>
+<div class="glow gold"></div>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="Starlight logo">
+      STARLIGHT
+    </a>
+    <a class="back" href="index.html">← Back to website</a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="kicker">USING STARLIGHT</div>
+
+  <h1>Terms <span class="gradient">of Service</span></h1>
+
+  <p class="intro">
+    The rules and responsibilities that apply when you invite or use the Starlight Discord bot.
+  </p>
+
+  <div class="updated">Last updated: November 27, 2026</div>
+
+  <article class="policy">
+
+    <h2>1. Agreement</h2>
+    <p>
+      These Terms of Service (“Terms”) apply to your access to and use of Starlight (“the Bot”). By inviting, configuring or using Starlight, you agree to these Terms. If you do not agree, do not use the Bot.
+    </p>
+
+    <h2>2. Eligibility and Discord rules</h2>
+    <p>
+      You must meet Discord's minimum age requirements and follow Discord's Terms of Service, Community Guidelines and applicable policies. You are responsible for ensuring that your use of Starlight complies with the laws that apply to you.
+    </p>
+
+    <h2>3. Acceptable use</h2>
+    <p>You agree not to use Starlight to:</p>
+
+    <ul>
+      <li>Harass, threaten, exploit or unlawfully target another person.</li>
+      <li>Spam, raid, disrupt services or interfere with the Bot or Discord.</li>
+      <li>Violate privacy, intellectual-property rights or applicable law.</li>
+      <li>Attempt to bypass security, abuse permissions or access systems or data without authorisation.</li>
+      <li>Use moderation, logging or other features to facilitate harmful or unlawful activity.</li>
+    </ul>
+
+    <h2>4. Server administrators and permissions</h2>
+    <p>
+      Server owners and administrators are responsible for the permissions they grant, the Bot's configuration, their staff's actions and the way they use moderation, ticket and logging features. Review permissions before authorising the Bot. Grant only the permissions needed for the features you intend to use.
+    </p>
+
+    <h2>5. Availability and changes</h2>
+    <p>
+      Starlight is provided on an “as available” basis. Features may be changed, limited, paused or discontinued, and maintenance or technical issues may temporarily affect availability. We do not guarantee uninterrupted operation, error-free performance or compatibility with every server setup.
+    </p>
+
+    <h2>6. Third-party services</h2>
+    <p>
+      Starlight operates through Discord and may rely on hosting or other infrastructure providers. Those services are governed by their own terms and policies. Starlight is not owned, endorsed or operated by Discord.
+    </p>
+
+    <h2>7. Intellectual property</h2>
+    <p>
+      The Starlight name, website design, branding and Bot components are owned by their respective rights holders. You may not copy, redistribute, modify or commercially exploit Starlight branding or components without permission, except where applicable law permits.
+    </p>
+
+    <h2>8. Disclaimer</h2>
+    <p>
+      To the maximum extent permitted by applicable law, Starlight is provided without warranties of any kind. The Bot's moderation and protection tools are aids, not guarantees. You remain responsible for your server's safety, moderation decisions, backups and access controls.
+    </p>
+
+    <h2>9. Limitation of liability</h2>
+    <p>
+      To the maximum extent permitted by applicable law, the Starlight team will not be liable for indirect, incidental, special or consequential losses, or for loss of data, server disruption, moderation outcomes or service unavailability arising from use of the Bot. Nothing in these Terms excludes liability that cannot legally be excluded.
+    </p>
+
+    <h2>10. Suspension or termination</h2>
+    <p>
+      Access to Starlight may be restricted or discontinued if these Terms are violated, the Bot is abused, or continued operation is not practical or lawful. You may stop using Starlight at any time by removing it from your server.
+    </p>
+
+    <h2>11. Changes to these Terms</h2>
+    <p>
+      These Terms may be updated as the Bot changes. The current version will be published on this page with its latest update date. Continued use after an update means you accept the revised Terms.
+    </p>
+
+    <h2>12. Contact</h2>
+    <p>
+      For questions about these Terms, contact the Starlight team through the
+      <a href="https://discord.gg/ZfuaywKZN" target="_blank" rel="noopener noreferrer" style="color:var(--green)">Starlight support server</a>.
+    </p>
+
+    <div class="note">
+      <p>
+        <strong>Note:</strong> These Terms are a general template, not legal advice. Review them for your actual operating arrangements and applicable local law before publishing.
+      </p>
+    </div>
+
+  </article>
+</main>
+
+<footer>
+  <div class="container foot">
+    <span>© 2026 Starlight · Made for Discord communities.</span>
+    <nav class="footnav">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="index.html">Home</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const canvas = document.getElementById("star-canvas");
+  const ctx = canvas.getContext("2d");
+
+  if (!ctx || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  let w, h, leaves = [];
+
+  function size() {
+    const r = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth;
+    h = innerHeight;
+    canvas.width = w * r;
+    canvas.height = h * r;
+    canvas.style.width = w + "px";
+    canvas.style.height = h + "px";
+    ctx.setTransform(r, 0, 0, r, 0, 0);
+  }
+
+  function make(initial = true) {
+    return {
+      x:Math.random()*w,
+      y:initial ? Math.random()*h : -15,
+      s:Math.random()*4+2,
+      v:Math.random()*.8+.35,
+      a:Math.random()*6.28,
+      o:Math.random()*.35+.2
+    };
+  }
+
+  function draw() {
+    ctx.clearRect(0,0,w,h);
+
+    for (let i=0;i<leaves.length;i++) {
+      const q=leaves[i];
+      q.y+=q.v;
+      q.x+=Math.sin(q.a+=.015)*.5;
+
+      ctx.globalAlpha=q.o;
+      ctx.fillStyle="#8deaff";
+      ctx.beginPath();
+      ctx.ellipse(q.x,q.y,q.s*.65,q.s,0,0,6.28);
+      ctx.fill();
+
+      if(q.y>h+12) leaves[i]=make(false);
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  size();
+  for(let i=0;i<55;i++) leaves.push(make());
+  draw();
+  addEventListener("resize",size);
+})();
+</script>
+
+</body>
+</html>

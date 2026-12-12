@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061426">
+<title>Privacy Policy — Starlight</title>
+<meta name="description" content="Privacy Policy for the Starlight Discord bot.">
+
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#061426;
+  --surface:#0b2038;
+  --green:#55dfff;
+  --gold:#a8f0ff;
+  --text:#f1faff;
+  --muted:#a9c4d8;
+  --border:rgba(85,223,255,.17);
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  font-family:Inter,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  line-height:1.8;
+  overflow-x:hidden;
+}
+a {color:inherit;text-decoration:none}
+
+#star-canvas {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:5;
+  opacity:.4;
+}
+
+.glow {
+  position:fixed;
+  width:440px;
+  height:440px;
+  border-radius:50%;
+  filter:blur(120px);
+  pointer-events:none;
+  z-index:-1;
+  background:rgba(47,196,238,.15);
+  top:-180px;
+  left:-150px;
+}
+.glow.gold {
+  left:auto;
+  right:-180px;
+  top:420px;
+  background:rgba(139,202,255,.09);
+}
+
+.container {width:min(920px,90%);margin:auto}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(6,20,38,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav {
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-size:21px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.brand img {
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  object-fit:cover;
+}
+
+.back {
+  color:var(--green);
+  font-size:13px;
+  font-weight:700;
+}
+
+main {padding:76px 0 90px;position:relative}
+
+.kicker {
+  color:var(--green);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+h1 {
+  font-size:clamp(36px,6vw,58px);
+  line-height:1.12;
+  letter-spacing:-2px;
+  margin:14px 0 18px;
+}
+
+.gradient {
+  background:linear-gradient(90deg,var(--green),#b9f5ff,var(--gold));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.intro {
+  color:var(--muted);
+  font-size:14px;
+  max-width:700px;
+  margin-bottom:34px;
+}
+
+.updated {
+  display:inline-block;
+  color:var(--gold);
+  font-size:11px;
+  border:1px solid var(--border);
+  background:rgba(139,202,255,.09);
+  padding:6px 12px;
+  border-radius:30px;
+  margin-bottom:28px;
+}
+
+.policy {
+  background:linear-gradient(145deg,rgba(13,33,22,.97),rgba(9,26,15,.97));
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:clamp(22px,4vw,38px);
+  box-shadow:0 18px 55px rgba(0,0,0,.16);
+}
+
+.policy h2 {
+  font-size:19px;
+  margin:30px 0 10px;
+  color:var(--green);
+}
+.policy h2:first-child {margin-top:0}
+.policy p,.policy li {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+.policy ul {padding-left:22px;margin:9px 0 15px}
+.policy li {padding:3px 0}
+.policy strong {color:var(--text)}
+
+.note {
+  border-left:2px solid var(--gold);
+  padding:12px 16px;
+  margin:22px 0;
+  background:rgba(85,223,255,.05);
+  border-radius:0 10px 10px 0;
+}
+.note p {margin:0}
+
+footer {
+  border-top:1px solid var(--border);
+  padding:26px 0;
+  color:#7899b2;
+  font-size:11px;
+}
+
+.foot {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.footnav {display:flex;gap:18px}
+.footnav a:hover {color:var(--green)}
+
+@media(max-width:560px) {
+  .nav {height:68px}
+  .brand {font-size:18px}
+  .brand img {width:35px;height:35px}
+  main {padding:55px 0 65px}
+  .foot {justify-content:center;text-align:center}
+  .footnav {width:100%;justify-content:center}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #star-canvas {display:none}
+}
+</style>
+</head>
+
+<body>
+<canvas id="star-canvas" aria-hidden="true"></canvas>
+<div class="glow"></div>
+<div class="glow gold"></div>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="Starlight logo">
+      STARLIGHT
+    </a>
+    <a class="back" href="index.html">← Back to website</a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="kicker">YOUR DATA, YOUR CHOICE</div>
+
+  <h1>Privacy <span class="gradient">Policy</span></h1>
+
+  <p class="intro">
+    A clear overview of how Starlight may handle information while helping Discord communities.
+  </p>
+
+  <div class="updated">Last updated: November 27, 2026</div>
+
+  <article class="policy">
+
+    <h2>1. About this policy</h2>
+    <p>
+      This Privacy Policy explains how Starlight (“the Bot”) handles information when it is used in Discord servers. Starlight is an independent Discord bot and is not operated by Discord. By using the Bot, you acknowledge this policy.
+    </p>
+
+    <h2>2. Information the Bot may process</h2>
+    <p>Depending on which features a server administrator enables or members use, Starlight may process:</p>
+
+    <ul>
+      <li><strong>Discord identifiers:</strong> user IDs, server IDs, channel IDs, role IDs and message IDs needed to carry out commands and server features.</li>
+      <li><strong>Server configuration:</strong> settings selected by administrators, such as configured channels, roles, moderation options, welcome settings and ticket settings.</li>
+      <li><strong>Feature activity:</strong> command names, feature settings and moderation or ticket records when those features are used or enabled.</li>
+      <li><strong>Messages and submitted content:</strong> content supplied in commands, forms or support tickets, where required to provide that feature.</li>
+    </ul>
+
+    <p>
+      The Bot is not intended to collect passwords, payment-card details or government identity documents. Do not submit sensitive personal information through Bot commands or tickets.
+    </p>
+
+    <h2>3. How information is used</h2>
+    <p>
+      Information may be used to operate commands, apply server configurations, provide moderation and logging features, manage tickets, prevent abuse, troubleshoot errors and maintain the Bot. Starlight does not use server content to sell advertising profiles.
+    </p>
+
+    <h2>4. Storage and retention</h2>
+    <p>
+      Some settings and feature records may be stored so they continue to work after the Bot restarts. Information is kept only for as long as it is reasonably needed for the relevant feature, operational purposes or legitimate record-keeping. Exact retention can vary by feature and server configuration.
+    </p>
+
+    <p>
+      Server administrators should avoid enabling logging features for information they do not need. Where available, administrators can remove configured features or records through the Bot's controls.
+    </p>
+
+    <h2>5. Sharing and third parties</h2>
+    <p>
+      Starlight does not sell personal information. Information may be processed by Discord as part of Discord's platform and infrastructure. Hosting or infrastructure providers may also process technical data needed to run the Bot. Information may be disclosed if required by applicable law or to address abuse, security or safety issues.
+    </p>
+
+    <h2>6. Your choices and data requests</h2>
+    <p>
+      Server administrators control whether to invite Starlight, which permissions to grant and which optional features to enable. You can stop interacting with the Bot, and a server administrator can remove it from a server.
+    </p>
+
+    <p>
+      For a privacy or deletion request, contact the Starlight team through the
+      <a href="https://discord.gg/ZfuaywKZN" target="_blank" rel="noopener noreferrer" style="color:var(--green)">Starlight support server</a>.
+      Include the relevant server or user ID and describe the data or feature involved. Do not post private credentials or sensitive documents. We may need to verify a request before acting on it and may retain limited information where legally or operationally necessary.
+    </p>
+
+    <h2>7. Security</h2>
+    <p>
+      Reasonable measures are used to protect stored information. However, no online service or storage system can be guaranteed to be completely secure. Users and server administrators should keep their Discord accounts secure and grant the Bot only the permissions needed.
+    </p>
+
+    <h2>8. Children and age requirements</h2>
+    <p>
+      Starlight is provided for use on Discord in accordance with Discord's minimum age requirements and applicable local law. The Bot is not designed to knowingly collect personal information from children in violation of those requirements.
+    </p>
+
+    <h2>9. Changes to this policy</h2>
+    <p>
+      This policy may be updated as Starlight's features or legal requirements change. The revised version will be published on this page with an updated date. Continued use after an update means the updated policy applies to future use.
+    </p>
+
+    <h2>10. Contact</h2>
+    <p>
+      For questions about this Privacy Policy or data requests, contact the Starlight team through the
+      <a href="https://discord.gg/ZfuaywKZN" target="_blank" rel="noopener noreferrer" style="color:var(--green)">support server</a>.
+    </p>
+
+    <div class="note">
+      <p>
+        <strong>Important:</strong> This is a general policy template based on the features described on the Starlight website. Verify that it matches the Bot's actual database, logs, hosting setup and retention practices before publishing.
+      </p>
+    </div>
+
+  </article>
+</main>
+
+<footer>
+  <div class="container foot">
+    <span>© 2026 Starlight · Made for Discord communities.</span>
+    <nav class="footnav">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="index.html">Home</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const canvas = document.getElementById("star-canvas");
+  const ctx = canvas.getContext("2d");
+
+  if (!ctx || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  let w, h, leaves = [];
+
+  function size() {
+    const r = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth;
+    h = innerHeight;
+    canvas.width = w * r;
+    canvas.height = h * r;
+    canvas.style.width = w + "px";
+    canvas.style.height = h + "px";
+    ctx.setTransform(r, 0, 0, r, 0, 0);
+  }
+
+  function make(initial = true) {
+    return {
+      x:Math.random()*w,
+      y:initial ? Math.random()*h : -15,
+      s:Math.random()*4+2,
+      v:Math.random()*.8+.35,
+      a:Math.random()*6.28,
+      o:Math.random()*.35+.2
+    };
+  }
+
+  function draw() {
+    ctx.clearRect(0,0,w,h);
+
+    for (let i=0;i<leaves.length;i++) {
+      const q=leaves[i];
+      q.y+=q.v;
+      q.x+=Math.sin(q.a+=.015)*.5;
+
+      ctx.globalAlpha=q.o;
+      ctx.fillStyle="#8deaff";
+      ctx.beginPath();
+      ctx.ellipse(q.x,q.y,q.s*.65,q.s,0,0,6.28);
+      ctx.fill();
+
+      if(q.y>h+12) leaves[i]=make(false);
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  size();
+  for(let i=0;i<55;i++) leaves.push(make());
+  draw();
+  addEventListener("resize",size);
+})();
+</script>
+
+</body>
+</html>
